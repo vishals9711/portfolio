@@ -1,11 +1,9 @@
-import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { remarkReadingTime } from "./remark-reading-time.mjs";
 
 export default defineConfig({
 	output: "static",
-	integrations: [react()],
 	vite: {
 		plugins: [tailwindcss()],
 	},

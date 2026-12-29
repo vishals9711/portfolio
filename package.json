@@ -1,7 +1,7 @@
 {
 	"name": "vishal-sharma-portfolio",
 	"type": "module",
-	"version": "1.0.5",
+	"version": "2.0.0",
 	"packageManager": "pnpm@10.28.0",
 	"engines": {
 		"node": "22.x"
@@ -14,32 +14,20 @@
 		"astro": "astro",
 		"lint:fix": "biome check --fix --unsafe .",
 		"lint": "biome check .",
-		"format": "biome format .",
-		"remotion:studio": "remotion studio remotion/index.ts",
-		"remotion:render": "remotion render remotion/index.ts FutureSignal public/remotion/future-signal.mp4 --codec=h264",
-		"remotion:poster": "remotion still remotion/index.ts FutureSignal public/remotion/future-signal-poster.png --frame=45"
+		"format": "biome format ."
 	},
 	"dependencies": {
 		"@astrojs/check": "^0.9.8",
-		"@astrojs/react": "^5.0.1",
 		"@tailwindcss/vite": "^4.3.5",
 		"astro": "^6.0.6",
-		"clsx": "^2.1.1",
 		"mdast-util-to-string": "^4.0.0",
-		"react": "^19.0.0",
-		"react-dom": "^19.0.0",
 		"reading-time": "^1.5.0",
-		"remotion": "^4.0.436",
-		"tailwind-merge": "^3.0.2",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^5.7.2"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "1.9.4",
-		"@remotion/cli": "^4.0.436",
-		"@tailwindcss/typography": "^0.5.16",
-		"@types/react": "^19.2.14",
-		"@types/react-dom": "^19.2.3"
+		"@tailwindcss/typography": "^0.5.16"
 	},
 	"pnpm": {
 		"onlyBuiltDependencies": ["@biomejs/biome", "esbuild", "sharp"]
