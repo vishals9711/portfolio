@@ -1,0 +1,74 @@
+---
+import { getCollection, render } from "astro:content";
+import { writingPageContent } from "../../config";
+import Layout from "../../layouts/Layout.astro";
+
+const rawPosts = (await getCollection("posts")).sort((a, b) => {
+	const orderA = a.data.order ?? 99;
+	const orderB = b.data.order ?? 99;
+	if (orderA !== orderB) return orderA - orderB;
+	return b.data.pubDate.getTime() - a.data.pubDate.getTime();
+});
+
+const posts = await Promise.all(
+	rawPosts.map(async (post) => {
+		const { remarkPluginFrontmatter } = await render(post);
+		return {
+			post,
+			minutesRead: remarkPluginFrontmatter.minutesRead as string | undefined,
+		};
+	}),
+);
+---
+
+<Layout seo={writingPageContent.seo}>
+	<section class="min-h-[75vh] bg-surface-paper text-on-paper">
+		<div class="mx-auto flex w-full max-w-[1120px] flex-col gap-12 px-5 pt-14 pb-24 sm:px-8 lg:px-10 lg:pt-20">
+			<div class="flex flex-col gap-4 border-b border-outline-paper pb-10">
+				<span class="font-label text-[12px] font-medium tracking-[0.08em] text-on-paper-variant uppercase">
+					{writingPageContent.eyebrow}
+				</span>
+				<h1 class="font-display text-[38px] leading-[1.08] font-medium tracking-[-0.03em] text-on-paper sm:text-[54px]">
+					{writingPageContent.headline}
+				</h1>
+				<p class="max-w-prose font-body text-[17px] leading-[1.6] text-on-paper-variant">
+					{writingPageContent.description}
+				</p>
+			</div>
+
+			<div class="flex flex-col">
+				{posts.map(({ post, minutesRead }, idx) => (
+					<a
+						href={`/writing/${post.id}`}
+						class="group grid grid-cols-1 gap-3 border-b border-outline-paper py-8 transition-colors sm:grid-cols-12 sm:items-baseline"
+					>
+						<div class="flex items-center gap-4 sm:col-span-3">
+							<span class="font-label text-[12px] font-medium text-on-paper-variant tabular-nums">
+								{String(idx + 1).padStart(2, "0")}
+							</span>
+							<span class="font-label text-[11px] tracking-[0.08em] text-on-paper-variant uppercase">
+								{post.data.tag}
+							</span>
+						</div>
+						<div class="flex flex-col gap-2 sm:col-span-7">
+							<h2 class="font-headline text-[22px] leading-snug font-medium tracking-[-0.02em] text-on-paper transition-colors group-hover:text-apricot sm:text-[26px]">
+								{post.data.title}
+							</h2>
+							<p class="font-body text-[15px] leading-[1.6] text-on-paper-variant">
+								{post.data.description}
+							</p>
+						</div>
+						<div class="flex items-center justify-between gap-2 sm:col-span-2 sm:flex-col sm:items-end">
+							<span class="font-label text-[11px] text-on-paper-variant tabular-nums">
+								{minutesRead ?? "3 min read"}
+							</span>
+							<span class="font-label text-[12px] text-on-paper-variant transition-colors group-hover:text-apricot">
+								READ ↗
+							</span>
+						</div>
+					</a>
+				))}
+			</div>
+		</div>
+	</section>
+</Layout>

@@ -8,12 +8,16 @@ const postsCollection = defineCollection({
 		title: z.string(),
 		pubDate: z.coerce.date(),
 		description: z.string(),
-		author: z.string(),
-		image: z.object({
-			url: z.string(),
-			alt: z.string(),
-		}),
-		readingTime: z.number().optional(),
+		author: z.string().default("Vishal Ramanand Sharma"),
+		tag: z.string().default("Engineering"),
+		order: z.number().optional(),
+		image: z
+			.object({
+				url: z.string(),
+				alt: z.string(),
+			})
+			.optional(),
+		readingTime: z.string().optional(),
 	}),
 });
 

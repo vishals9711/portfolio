@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from "astro:content";
+import { identity } from "../../config";
+import Layout from "../../layouts/Layout.astro";
+
+export async function getStaticPaths() {
+	const posts = await getCollection("posts");
+	return posts.map((entry) => ({
+		params: { id: entry.id },
+		props: { entry },
+	}));
+}
+
+const { entry } = Astro.props;
+const { Content, remarkPluginFrontmatter } = await render(entry);
+---
+
+<Layout
+	seo={{
+		title: `${entry.data.title} | Writing | ${identity.name}`,
+		description: entry.data.description,
+		image: entry.data.image?.url ?? "/logo.webp",
+	}}
+>
+	<article class="bg-surface-paper text-on-paper">
+		<div class="mx-auto w-full max-w-[720px] px-5 pt-14 pb-24 sm:px-8 lg:pt-20">
+			<header class="flex flex-col gap-5 border-b border-outline-paper pb-10">
+				<a
+					href="/writing"
+					class="w-fit font-label text-[12px] font-medium tracking-[0.08em] text-on-paper-variant transition-colors hover:text-apricot"
+				>
+					← BACK TO WRITING
+				</a>
+				<div class="flex flex-wrap items-center gap-3 font-label text-[11px] tracking-[0.08em] text-on-paper-variant uppercase">
+					<span>{entry.data.tag}</span>
+					<span aria-hidden="true">·</span>
+					<time datetime={entry.data.pubDate.toISOString()}>
+						{entry.data.pubDate.toLocaleDateString("en-US", {
+							month: "long",
+							day: "numeric",
+							year: "numeric",
+						})}
+					</time>
+					{remarkPluginFrontmatter.minutesRead && (
+						<>
+							<span aria-hidden="true">·</span>
+							<span>{remarkPluginFrontmatter.minutesRead}</span>
+						</>
+					)}
+				</div>
+				<h1 class="font-display text-[32px] leading-[1.12] font-medium tracking-[-0.025em] text-on-paper sm:text-[44px]">
+					{entry.data.title}
+				</h1>
+				<p class="font-body text-[18px] leading-[1.6] text-on-paper-variant">
+					{entry.data.description}
+				</p>
+			</header>
+
+			<div class="essay-prose prose prose-lg mt-10 max-w-none">
+				<Content />
+			</div>
+
+			<footer class="mt-16 flex items-center justify-between border-t border-outline-paper pt-8">
+				<span class="font-label text-[12px] text-on-paper-variant">
+					{entry.data.author}
+				</span>
+				<a
+					href="/writing"
+					class="font-label text-[12px] font-medium tracking-[0.08em] text-on-paper transition-colors hover:text-apricot"
+				>
+					ALL ESSAYS ↗
+				</a>
+			</footer>
+		</div>
+	</article>
+</Layout>

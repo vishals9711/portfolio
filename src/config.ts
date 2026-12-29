@@ -1,205 +1,310 @@
 import type {
 	AboutPageContent,
-	BlogPageContent,
 	HomePageContent,
 	Identity,
 	NavBarLink,
+	SecondaryProject,
 	SocialLink,
+	WorkProject,
+	WorldSpecimen,
+	WritingPageContent,
 } from "./types/config";
 
 export const identity: Identity = {
 	name: "Vishal Ramanand Sharma",
-	logo: "/logo.webp",
 	email: "vishalsharma1907@gmail.com",
-	location: "Brooklyn, NY",
-	role: "Systems Engineer & Non-Dual Thinker",
+	location: "New York",
+	role: "Senior Software Engineer & Technical Lead",
+	timezone: "America/New_York",
 };
 
 export const navBarLinks: NavBarLink[] = [
-	{ title: "VS", url: "/" },
+	{ title: "Home", url: "/" },
+	{ title: "Work", url: "/work" },
+	{ title: "Writing", url: "/writing" },
 	{ title: "About", url: "/about" },
-	{ title: "Library", url: "/blog" },
 ];
 
 export const socialLinks: SocialLink[] = [
 	{
 		title: "GitHub",
 		url: "https://github.com/vishals9711",
-		icon: "/mdi--github.svg",
 		external: true,
-		label: "Code, experiments, and open repositories",
+		label: "Code, tooling, and open repositories",
 	},
 	{
 		title: "LinkedIn",
 		url: "https://linkedin.com/in/vishals9711",
-		icon: "/mdi--linkedin.svg",
 		external: true,
-		label: "Professional profile and work history",
+		label: "Career history and professional updates",
 	},
 	{
-		title: "Mail",
+		title: "Email",
 		url: "mailto:vishalsharma1907@gmail.com",
-		icon: "/material-symbols--mail.svg",
-		label: "Direct line for thoughtful conversations",
+		label: "Direct line for thoughtful engineering conversations",
 	},
 ];
 
 export const homePageContent: HomePageContent = {
 	seo: {
-		title: "Vishal Ramanand Sharma | Architecting Atman",
+		title: "Vishal Ramanand Sharma — Senior Software Engineer & Technical Lead",
 		description:
-			"Public portfolio and personal web surface of Vishal Ramanand Sharma: systems engineer, non-dual thinker, and builder of intentional systems.",
-		image: identity.logo,
+			"Senior Software Engineer in New York building media platforms, applied AI workflows, and human-in-the-loop developer tooling.",
+		image: "/logo.webp",
 	},
-	eyebrow: "Systems Engineering. Non-Dual Consciousness. Brooklyn, NY.",
-	headline:
-		"Operating at the cutting edge of high-performance technical systems while anchoring the soul in ancient, non-dual consciousness.",
+	eyebrow: "SENIOR SOFTWARE ENGINEER & TECHNICAL LEAD · NEW YORK",
+	headline: "Building intelligent software with intent.",
 	subheadline:
-		"Architecting Atman. Systems Engineer bridging the boundary between digital execution and cosmic awareness.",
-	description:
-		"I design technical systems that hold up under real scale and still leave room for wonder. My perspective is that computers are not cold, separate realities, but simply direct extensions of our human voices, senses, and consciousness.",
-	actions: [
-		{ title: "Initialize System", url: "/blog" },
-		{
-			title: "View Visual Poems",
-			url: "mailto:vishalsharma1907@gmail.com",
-			external: true,
-		},
+		"I build media platforms, applied AI workflows, and developer tooling at Caliber. Autonomous systems should do the heavy lifting, but humans should keep the merge button.",
+	marqueeItems: [
+		"Systems Engineering",
+		"Applied AI",
+		"Media Platforms",
+		"Developer Tooling",
+		"Cinema Analysis",
+		"Photography",
+		"Analog Craft",
+		"Indoor Gardening",
 	],
-	currentFocus: [
-		{
-			title: "High-Performance Technical Systems",
-			description:
-				"Building backend frameworks, intelligent pipelines, and robust schemas that are fast, legible, and simple to reason about.",
-		},
-		{
-			title: "The Architecture of Atman",
-			description:
-				"Studying the seamless integration of digital creation tools with ancient, meditative states of being.",
-		},
-		{
-			title: "Editorial Interaction Design",
-			description:
-				"Crafting beautiful, light-first editorial interfaces that balance structured logic with human scale and breathing room.",
-		},
-	],
-	capabilities: [
-		{
-			title: "Systems Architecture & Scalability",
-			detail:
-				"Designing robust distributed structures, legible APIs, and maintainable full-stack code bases.",
-		},
-		{
-			title: "Cognitive Engineering & AI",
-			detail:
-				"Orchestrating agentic models and AI integrations that reduce noise and enhance human clarity.",
-		},
-		{
-			title: "Interaction Aesthetics",
-			detail:
-				"Tailoring custom responsive interfaces, fluid animations, and micro-interactions that feel premium.",
-		},
-	],
-	principles: [
-		{
-			title: "Ahimsa Paramo Dharma",
-			description:
-				"Harmlessness as the highest law. Building technology that respects human attention, operates with deep integrity, and cultivates calm.",
-		},
-		{
-			title: "Master the Micro-Details",
-			description:
-				"Visual and systemic precision are not decorations; they communicate structure, care, and reliability in every seam.",
-		},
-		{
-			title: "Make Complexity Legible",
-			description:
-				"Reduce cognitive friction. The user should feel the elegance of the interface, never the complexity of the scaffolding.",
-		},
-	],
-	contactTitle: "Interested in building something sharp?",
-	contactDescription:
-		"I’m most energized by products that mix technical depth, interface quality, and a real point of view.",
 };
+
+export const featuredWork: WorkProject[] = [
+	{
+		slug: "caliber",
+		index: "01",
+		name: "Caliber",
+		category: "Media & AI Systems",
+		status: "Production · Current",
+		summary:
+			"Backend architecture, cloud infrastructure, and production RAG/agentic pipelines for a creator-focused news platform.",
+		problem:
+			"Editorial and creator workflows move fast and arrive messy. The engineering challenge is turning unstructured content streams into reliable, low-latency product features without letting model unpredictability leak into production.",
+		architecture: [
+			"Cloud infrastructure provisioned across AWS CDK, Terraform, and GCP with strict environment and data boundaries.",
+			"Structured RAG and agentic workflows (LangChain + deterministic validation layers) built for repeatable editorial assistance rather than one-off demos.",
+			"Full-stack ownership bridging backend services, authentication, performance, and consumer-facing media surfaces.",
+		],
+		proof: [
+			"Formerly The News Movement, now Caliber — shipping production media infrastructure across multiple surfaces.",
+			"Balances model capability with structured outputs, latency discipline, and explicit editorial review.",
+		],
+		visualType: "caliber",
+	},
+	{
+		slug: "minion",
+		index: "02",
+		name: "minion",
+		category: "Agentic Developer Tooling",
+		status: "Active Development",
+		summary:
+			"GitHub-native orchestration workspace for human-directed coding agents — Issue → Plan → Approval → PR → Merge, with Git worktree isolation and decision records.",
+		problem:
+			"Coding agents can write code quickly, but dropping unreviewed edits into a shared repository breaks architectural coherence and erodes trust across multi-step initiatives.",
+		architecture: [
+			"Explicit state machine enforcing Issue → Plan → Approval → PR → Merge so every autonomous step lands behind a reviewable human checkpoint.",
+			"Isolated Git worktrees per task so concurrent agents never stomp on active working state.",
+			"Persistent decision records and observable execution logs attached directly to repository history.",
+		],
+		proof: [
+			"Treats AI coding agents like junior engineers working inside real engineering guardrails.",
+			"Automates context gathering and implementation drafting while preserving human accountability.",
+		],
+		visualType: "operator",
+	},
+	{
+		slug: "brain",
+		index: "03",
+		name: "Brain",
+		category: "AI Memory & Context",
+		status: "Working Prototype",
+		summary:
+			"Local-first, Git-backed context and memory layer unifying fragmented documents, sessions, and multi-agent state with conflict detection and human approval.",
+		problem:
+			"Project knowledge scatters across terminals, editors, docs, and AI chats. Without a durable, inspectable base layer, every agent session starts from scratch or hallucinates stale assumptions.",
+		architecture: [
+			"Plain Markdown memory files versioned in Git with explicit separation between proposed writes and confirmed facts.",
+			"Cross-agent session capture and conflict detection so multiple coding assistants share one coherent project state.",
+			"Lightweight local control panel and MCP-compatible interfaces without vendor lock-in.",
+		],
+		proof: [
+			"Runs daily as a local-first memory system across multiple repositories and AI coding tools.",
+			"Builds on open-source vault conventions, extending upstream Superpaper patterns (originally authored by Darshil Dhameliya) into an automated, Git-backed multi-agent memory layer.",
+		],
+		attribution:
+			"Includes workflow extensions built atop the open-source Superpaper knowledge system by Darshil Dhameliya.",
+		visualType: "brain",
+	},
+	{
+		slug: "garden-os",
+		index: "04",
+		name: "Garden OS",
+		category: "Physical-World Software",
+		status: "Design & Build",
+		summary:
+			"Specimen-level plant care interface tracking watering history, real-world observations, and botanical timelines.",
+		problem:
+			"Generic watering reminders ignore species differences, seasonal light shifts, soil dryness, and changing plant health on an actual apartment windowsill.",
+		architecture: [
+			"Specimen-first data model recording individual care observations, propagation logs, and environmental context.",
+			"Calm, botanical-first UI designed around legible timelines and actionable next-window recommendations.",
+			"Software grounded in imperfect physical observations rather than synthetic dashboard metrics.",
+		],
+		proof: [
+			"Built for real Brooklyn east-facing windowsill plants and propagation experiments.",
+			"Tests how tactile, restrained interface design translates to everyday physical care.",
+		],
+		visualType: "garden",
+	},
+];
+
+export const secondaryWork: SecondaryProject[] = [
+	{
+		name: "YouDescribeX",
+		role: "Team Lead · Smith-Kettlewell Eye Research Institute",
+		summary:
+			"Led a four-engineer team upgrading an AI audio-description platform for blind and low-vision viewers (YOLOv3 → YOLOv8, LLM fine-tuning, local Ollama/Llama.cpp inference).",
+	},
+	{
+		name: "DevLens",
+		role: "Local-First Work Journal",
+		summary:
+			"Normalized GitHub and WakaTime activity into PostgreSQL and clean Markdown weekly syntheses (Next.js, FastAPI, PostgreSQL, Atlas migrations).",
+	},
+	{
+		name: "Interface Research",
+		role: "HCI Experiment",
+		summary:
+			"Exploring the Sanctuary / Engine Room / Airlock UI pattern for keeping autonomous agent complexity out of sight until a human needs to inspect or approve it.",
+	},
+];
+
+export const worldSpecimens: WorldSpecimen[] = [
+	{
+		id: "cinema",
+		code: "A · CINEMA & SCENE ANALYSIS",
+		eyebrow: "Visual Storytelling",
+		title: "Visual Storytelling",
+		description:
+			"Taking films apart — looking at what makes a scene work without dialogue (Arrival, The Prestige, Chernobyl, Andor, Dark, Invincible).",
+		plateClass: "cinema-plate",
+	},
+	{
+		id: "analog",
+		code: "B · ANALOG CRAFT & PHOTOGRAPHY",
+		eyebrow: "Tactile Precision",
+		title: "Tactile Precision",
+		description:
+			"Precision in small tactile systems — Nikon Z5 photography (street, events, stacked Milky Way exposures), 18.5g Hario V60 pour-overs, and classic mechanical watches (Timex Marlin, HMT Kohinoor).",
+		plateClass: "analog-plate",
+	},
+	{
+		id: "living",
+		code: "C · LIVING SYSTEMS & NEW YORK",
+		eyebrow: "Brooklyn & Field Notes",
+		title: "Brooklyn & Field Notes",
+		description:
+			"Propagating indoor plants on Brooklyn windowsills, cooking from scratch, tennis at Prospect Park, and paying attention to everyday design and materials.",
+		plateClass: "city-plate",
+	},
+];
 
 export const aboutPageContent: AboutPageContent = {
 	seo: {
 		title: "About | Vishal Ramanand Sharma",
 		description:
-			"About Vishal Ramanand Sharma: systems engineer focused on systems thinking, Advaita Vedanta, and editorial digital experiences.",
-		image: identity.logo,
+			"Senior Software Engineer in New York working on media platforms, applied AI workflows, developer tooling, photography, and cinema analysis.",
+		image: "/logo.webp",
 	},
-	eyebrow:
-		"A profile in systems, non-dual philosophy, and long-term curiosity.",
-	headline: "Architecting Atman: bridging execution with cosmic awareness.",
+	eyebrow: "ABOUT · NEW YORK",
+	headline: "Product-minded systems engineering, grounded in details.",
 	intro:
-		"I am a systems engineer and thinker based in Brooklyn, NY. Previously in the Bay Area, I hold an MS in Computer Science from San Francisco State University.",
+		"I'm a Senior Software Engineer and Technical Lead based in New York, currently building media platforms and production AI workflows at Caliber (formerly The News Movement). I hold an MS in Computer Science from San Francisco State University.",
 	story: [
-		"My journey exists in the seam where technical precision meets a profound, non-dual inquiry. I view code not as a cold tool of utility, but as a medium for conscious manifestation. This integration of the digital with the spiritual defines how I approach engineering—creating systems that are high-performance yet deeply human, robust yet open to wonder.",
-		"At The News Movement, I architect full-stack surfaces and core systems. Outside the terminal, I focus on yoga at Three Jewels, quiet reflection, and studying how tools should augment, rather than distract, human attention. I keep my feet grounded in the slow, tactile textures of Brooklyn and my mind anchored in Advaita Vedanta.",
+		"I gravitate toward the unglamorous middle ground between model capabilities and reliable software: deterministic pipelines, clean data boundaries, and human-in-the-loop tooling. Most of my engineering work starts from a simple bias — autonomous systems should do the heavy lifting, but humans should keep the merge button.",
+		"Beyond the terminal, I care about precision in analog tools and visual craft: breaking down film scenes without dialogue, shooting street and stacked night-sky frames on a Nikon Z5, dialing in 18.5g V60 pour-overs, propagating indoor plants on Brooklyn windowsills, cooking Indian, Thai, and Mexican food from scratch, and playing tennis at Prospect Park.",
 	],
-	approach: [
-		"I prefer systems with clean seams: components that can evolve, content models that can stretch, and architecture that does not collapse the moment ambition grows.",
-		"I like interfaces with atmosphere, but not chaos. Motion should reveal structure. Copy should carry intent. Visual choices should earn their keep.",
-		"When a product gets smarter, I want that intelligence to create calm: better decisions, better defaults, fewer dead ends.",
+	principles: [
+		"Build deterministic data layers before strapping an LLM onto messy streams.",
+		"Keep human review and approval gates explicit wherever automated systems touch production or repository state.",
+		"Treat typography, latency, spacing, and defaults as part of software correctness — not finishing polish.",
+		"Design interfaces that earn attention by staying calm until complexity is actually needed.",
 	],
 	timeline: [
 		{
 			label: "Now",
-			title: "Systems Engineer, The News Movement",
-			period: "Present",
+			title: "Senior Software Engineer & Technical Lead, Caliber",
+			period: "Present · New York",
 			description:
-				"Building robust architectures, media surfaces, and optimized pipelines for a modern news organization.",
+				"Leading backend architecture, cloud infrastructure, media platforms, and production RAG/agentic workflows (formerly The News Movement).",
+		},
+		{
+			label: "Research",
+			title: "Team Lead, YouDescribeX (Smith-Kettlewell)",
+			period: "San Francisco",
+			description:
+				"Led four engineers modernizing an AI audio-description platform for blind and low-vision users using computer vision and open-source local inference.",
 		},
 		{
 			label: "Foundation",
 			title: "MS in Computer Science",
 			period: "San Francisco State University",
 			description:
-				"Formal training in software engineering, distributed systems, and mathematical foundations that still anchor my work.",
-		},
-		{
-			label: "Practice",
-			title: "Inner Exploration & Yoga",
-			period: "Three Jewels, Brooklyn",
-			description:
-				"Daily study of Advaita Vedanta philosophy, physical yoga, and the textures of offline community.",
+				"Graduate training in software engineering, distributed systems, and machine learning foundations.",
 		},
 	],
-	interests: [
+	shelf: [
 		{
-			title: "Advaita Vedanta & Non-Dualism",
-			description:
-				"Exploring ancient consciousness and the philosophy that all existence is one cosmic self.",
+			title: "Arrival",
+			medium: "Film",
+			note: "Treats language, patience, and structure as the real drama rather than spectacle.",
 		},
 		{
-			title: "Cinema and visual storytelling",
-			description:
-				"Interstellar, Arrival, and any work that treats scale and emotion with equal seriousness.",
+			title: "The Prestige",
+			medium: "Film",
+			note: "An intricate study of craft, obsession, and the invisible machinery behind an effortless result.",
 		},
 		{
-			title: "Museums, coffee, and city texture",
-			description:
-				"The kinds of offline environments that sharpen online taste instead of dulling it.",
+			title: "Chernobyl",
+			medium: "Series",
+			note: "A masterclass in systemic failure and how ignoring small details compounds into catastrophe.",
+		},
+		{
+			title: "Andor",
+			medium: "Series",
+			note: "Proof that sharp writing, pacing, and lived-in world-building elevate any setting.",
+		},
+		{
+			title: "Dark",
+			medium: "Series",
+			note: "Maintaining narrative coherence across dozens of characters, dependencies, and timelines.",
+		},
+		{
+			title: "Invincible",
+			medium: "Animation",
+			note: "Uses a sci-fi empire to invert human assumptions about power and perspective.",
+		},
+		{
+			title: "tldraw",
+			medium: "Interface Reference",
+			note: "Spatial canvas thinking as a refreshing alternative to rigid dashboards.",
+		},
+		{
+			title: "Swiss Editorial Typography",
+			medium: "Design Reference",
+			note: "Precision, hierarchy, hairline grids, and negative space doing the work without decoration.",
 		},
 	],
-	connectTitle: "Open to conversations with technical ambition.",
-	connectDescription:
-		"If you’re working on a product that needs engineering depth and a stronger point of view, reach out.",
 };
 
-export const blogPageContent: BlogPageContent = {
+export const writingPageContent: WritingPageContent = {
 	seo: {
 		title: "Writing | Vishal Ramanand Sharma",
 		description:
-			"Notes and essays on software, AI, systems, and the cultural texture around technology.",
-		image: identity.logo,
+			"Essays on human-in-the-loop architecture, agent context, intentional software, and cinema.",
+		image: "/logo.webp",
 	},
-	eyebrow: "Writing",
-	headline: "Notes on systems, software, and the texture around them.",
+	eyebrow: "MONOGRAPH · ESSAYS",
+	headline: "Writing",
 	description:
-		"A lightweight journal for ideas that deserve more than a Slack message but less than a thesis.",
-	emptyStateTitle: "The notebook is still taking shape.",
-	emptyStateDescription:
-		"More essays are on the way. For now, the best path in is a direct conversation.",
+		"Essays on human-in-the-loop architecture, agent context, intentional software, and visual storytelling.",
 };
