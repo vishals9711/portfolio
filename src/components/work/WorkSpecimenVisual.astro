@@ -1,0 +1,174 @@
+---
+import type { WorkProject } from "../../types/config";
+
+interface Props {
+	type: WorkProject["visualType"];
+}
+
+const { type } = Astro.props;
+---
+
+{type === "caliber" && (
+	<div class="flex flex-col gap-4 rounded-xl border border-outline bg-surface p-5 sm:p-6">
+		<div class="flex items-center justify-between border-b border-outline-variant pb-3">
+			<div class="flex items-center gap-2">
+				<span class="inline-block h-2 w-2 rounded-full bg-sage" aria-hidden="true"></span>
+				<span class="font-label text-[11px] font-medium tracking-[0.08em] text-on-surface sm:text-[12px]">
+					CALIBER · RAG &amp; PUBLISHING PIPELINE
+				</span>
+			</div>
+			<span class="font-label text-[11px] font-medium tracking-[0.08em] text-primary tabular-nums sm:text-[12px]">
+				DETERMINISTIC · LIVE
+			</span>
+		</div>
+		<div class="grid grid-cols-1 gap-4 sm:grid-cols-12">
+			<div class="flex flex-col gap-2.5 rounded-md border border-outline-variant bg-surface-card p-4 sm:col-span-8">
+				<span class="font-label text-[11px] font-medium tracking-[0.08em] text-on-surface-variant">
+					EDITORIAL DISPATCH · STRUCTURED BRIEF
+				</span>
+				<span class="font-title text-[17px] font-medium leading-snug text-on-surface">
+					Semiconductor Supply Chains &amp; Regional Grid Capacity
+				</span>
+				<div class="flex flex-col gap-1.5 pt-1">
+					<div class="h-2 w-full rounded-xs bg-surface-elevated"></div>
+					<div class="h-2 w-5/6 rounded-xs bg-surface-elevated"></div>
+					<div class="h-2 w-2/3 rounded-xs bg-surface-elevated"></div>
+				</div>
+			</div>
+			<div class="flex flex-col justify-between gap-3 rounded-md border border-outline bg-surface-elevated p-4 sm:col-span-4">
+				<span class="font-label text-[11px] font-medium tracking-[0.08em] text-primary">
+					RAG PIPELINE
+				</span>
+				<div class="flex flex-col gap-1.5">
+					<div class="flex items-center justify-between">
+						<span class="font-label text-[11px] text-on-surface-variant">Citations</span>
+						<span class="font-label text-[11px] text-sage tabular-nums">3/3</span>
+					</div>
+					<div class="flex items-center justify-between">
+						<span class="font-label text-[11px] text-on-surface-variant">Schema</span>
+						<span class="font-label text-[11px] text-on-surface">Valid</span>
+					</div>
+				</div>
+				<span class="border-t border-outline pt-2 font-label text-[11px] text-on-surface">
+					Editor Review →
+				</span>
+			</div>
+		</div>
+	</div>
+)}
+
+{type === "operator" && (
+	<div class="flex flex-col gap-4 rounded-xl border border-outline bg-surface p-5 sm:p-6">
+		<div class="flex items-center justify-between border-b border-outline-variant pb-3">
+			<span class="font-label text-[11px] font-medium tracking-[0.08em] text-on-surface sm:text-[12px]">
+				OPERATOR · GITHUB WORKTREE ISOLATION
+			</span>
+			<span class="font-label text-[11px] font-medium tracking-[0.08em] text-primary sm:text-[12px]">
+				HUMAN MERGE GATE
+			</span>
+		</div>
+		<div class="grid grid-cols-2 gap-2 sm:grid-cols-5">
+			<div class="flex flex-col gap-1 rounded-md border border-outline-variant bg-surface-card p-2.5">
+				<span class="font-label text-[11px] text-on-surface-variant tabular-nums">01</span>
+				<span class="font-label text-[12px] text-on-surface">Issue</span>
+			</div>
+			<div class="flex flex-col gap-1 rounded-md border border-outline-variant bg-surface-card p-2.5">
+				<span class="font-label text-[11px] text-on-surface-variant tabular-nums">02</span>
+				<span class="font-label text-[12px] text-on-surface">Plan</span>
+			</div>
+			<div class="flex flex-col gap-1 rounded-md border border-primary bg-surface-elevated p-2.5">
+				<span class="font-label text-[11px] text-primary tabular-nums">03</span>
+				<span class="font-label text-[12px] text-on-surface">Approval</span>
+			</div>
+			<div class="flex flex-col gap-1 rounded-md border border-outline-variant bg-surface-card p-2.5">
+				<span class="font-label text-[11px] text-indigo-accent tabular-nums">04</span>
+				<span class="font-label text-[12px] text-on-surface">PR</span>
+			</div>
+			<div class="col-span-2 flex flex-col gap-1 rounded-md border border-sage bg-surface-card p-2.5 sm:col-span-1">
+				<span class="font-label text-[11px] text-sage tabular-nums">05</span>
+				<span class="font-label text-[12px] text-on-surface">Merge</span>
+			</div>
+		</div>
+		<div class="flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant pt-3">
+			<span class="font-label text-[11px] text-on-surface-variant">wt/issue-142-auth-guard</span>
+			<span class="font-label text-[11px] text-sage">DECISION RECORD LOGGED</span>
+		</div>
+	</div>
+)}
+
+{type === "brain" && (
+	<div class="flex flex-col gap-4 rounded-xl border border-outline bg-surface p-5 sm:p-6">
+		<div class="flex items-center justify-between border-b border-outline-variant pb-3">
+			<span class="font-label text-[11px] font-medium tracking-[0.08em] text-on-surface sm:text-[12px]">
+				brain/state/multi-agent-context.md
+			</span>
+			<span class="font-label text-[11px] font-medium tracking-[0.08em] text-indigo-accent tabular-nums sm:text-[12px]">
+				SHA 8f3a1c · LOCAL-FIRST
+			</span>
+		</div>
+		<div class="grid grid-cols-1 items-center gap-4 sm:grid-cols-12">
+			<div class="flex flex-col gap-1.5 rounded-md border border-outline-variant bg-surface-card p-4 sm:col-span-6">
+				<span class="font-label text-[11px] text-primary">CONFLICT CHECK · 1 RESOLVED</span>
+				<span class="font-label text-[11px] text-sage">+ session: unified-context</span>
+				<span class="font-label text-[11px] text-on-surface-variant">&nbsp;&nbsp;approval: required</span>
+				<span class="font-label text-[11px] text-on-surface-variant">&nbsp;&nbsp;storage: git-markdown</span>
+			</div>
+			<div class="sm:col-span-6">
+				<svg viewBox="0 0 260 110" class="h-28 w-full" fill="none" aria-hidden="true">
+					<line x1="36" y1="55" x2="128" y2="28" stroke="#292F3D" stroke-width="1.2"></line>
+					<line x1="36" y1="55" x2="128" y2="82" stroke="#7E95D6" stroke-width="1.2"></line>
+					<line x1="128" y1="28" x2="220" y2="55" stroke="#E2A45E" stroke-width="1.2"></line>
+					<line x1="128" y1="82" x2="220" y2="55" stroke="#292F3D" stroke-width="1.2"></line>
+					<circle cx="36" cy="55" r="7" fill="#151923" stroke="#EFECE6" stroke-width="1.2"></circle>
+					<circle cx="128" cy="28" r="7" fill="#151923" stroke="#E2A45E" stroke-width="1.5"></circle>
+					<circle cx="128" cy="82" r="7" fill="#151923" stroke="#7E95D6" stroke-width="1.2"></circle>
+					<circle cx="220" cy="55" r="7" fill="#E2A45E"></circle>
+				</svg>
+			</div>
+		</div>
+	</div>
+)}
+
+{type === "garden" && (
+	<div class="flex flex-col gap-4 rounded-xl border border-outline bg-surface p-5 sm:p-6">
+		<div class="flex items-center justify-between border-b border-outline-variant pb-3">
+			<span class="font-label text-[11px] font-medium tracking-[0.08em] text-on-surface sm:text-[12px]">
+				SPECIMEN · MONSTERA DELICIOSA
+			</span>
+			<span class="font-label text-[11px] font-medium tracking-[0.08em] text-sage tabular-nums sm:text-[12px]">
+				TIMELINE · 14 LOGS
+			</span>
+		</div>
+		<div class="grid grid-cols-3 gap-3">
+			<div class="flex flex-col gap-1 rounded-md border border-outline-variant bg-surface-card p-3 sm:p-4">
+				<span class="font-label text-[10px] tracking-[0.06em] text-on-surface-variant sm:text-[11px]">
+					LAST WATERED
+				</span>
+				<span class="font-headline text-[18px] font-medium text-on-surface tabular-nums sm:text-[22px]">
+					5d ago
+				</span>
+			</div>
+			<div class="flex flex-col gap-1 rounded-md border border-outline-variant bg-surface-card p-3 sm:p-4">
+				<span class="font-label text-[10px] tracking-[0.06em] text-on-surface-variant sm:text-[11px]">
+					SOIL CHECK
+				</span>
+				<span class="font-headline text-[18px] font-medium text-on-surface tabular-nums sm:text-[22px]">
+					Dry 2in
+				</span>
+			</div>
+			<div class="flex flex-col gap-1 rounded-md border border-outline-variant bg-surface-card p-3 sm:p-4">
+				<span class="font-label text-[10px] tracking-[0.06em] text-on-surface-variant sm:text-[11px]">
+					NEXT WINDOW
+				</span>
+				<span class="font-headline text-[18px] font-medium text-primary tabular-nums sm:text-[22px]">
+					+2.4d
+				</span>
+			</div>
+		</div>
+		<svg viewBox="0 0 460 56" class="h-14 w-full" fill="none" aria-hidden="true">
+			<path d="M12 16 Q120 18 220 30 T448 44" stroke="#6CA689" stroke-width="1.5"></path>
+			<path d="M12 24 Q120 28 220 40 T448 52" stroke="#292F3D" stroke-width="1" stroke-dasharray="3 3"></path>
+			<circle cx="220" cy="30" r="3.5" fill="#E2A45E"></circle>
+		</svg>
+	</div>
+)}

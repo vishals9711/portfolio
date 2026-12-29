@@ -4,47 +4,60 @@ export type NavBarLink = {
 	external?: boolean;
 };
 
-export type ActionLink = {
-	title: string;
-	url: string;
-	external?: boolean;
-};
-
 export type SocialLink = {
 	title: string;
 	url: string;
-	icon: string;
 	external?: boolean;
 	label: string;
 };
 
 export type Identity = {
 	name: string;
-	logo: string;
 	email: string;
 	location: string;
 	role: string;
+	timezone: string;
 };
 
 export type SEOInfo = {
 	title: string;
 	description: string;
-	image: string;
+	image?: string;
 };
 
-export type FocusItem = {
+export type WorkProject = {
+	slug: string;
+	index: string;
+	name: string;
+	category: string;
+	status: string;
+	summary: string;
+	problem: string;
+	architecture: string[];
+	proof: string[];
+	attribution?: string;
+	visualType: "caliber" | "operator" | "brain" | "garden";
+};
+
+export type SecondaryProject = {
+	name: string;
+	role: string;
+	summary: string;
+};
+
+export type WorldSpecimen = {
+	id: string;
+	code: string;
+	eyebrow: string;
 	title: string;
 	description: string;
+	plateClass: "cinema-plate" | "analog-plate" | "city-plate";
 };
 
-export type Capability = {
+export type ShelfItem = {
 	title: string;
-	detail: string;
-};
-
-export type Principle = {
-	title: string;
-	description: string;
+	medium: string;
+	note: string;
 };
 
 export type TimelineItem = {
@@ -54,23 +67,12 @@ export type TimelineItem = {
 	description: string;
 };
 
-export type Interest = {
-	title: string;
-	description: string;
-};
-
 export type HomePageContent = {
 	seo: SEOInfo;
 	eyebrow: string;
 	headline: string;
 	subheadline: string;
-	description: string;
-	actions: ActionLink[];
-	currentFocus: FocusItem[];
-	capabilities: Capability[];
-	principles: Principle[];
-	contactTitle: string;
-	contactDescription: string;
+	marqueeItems: string[];
 };
 
 export type AboutPageContent = {
@@ -79,18 +81,14 @@ export type AboutPageContent = {
 	headline: string;
 	intro: string;
 	story: string[];
-	approach: string[];
+	principles: string[];
 	timeline: TimelineItem[];
-	interests: Interest[];
-	connectTitle: string;
-	connectDescription: string;
+	shelf: ShelfItem[];
 };
 
-export type BlogPageContent = {
+export type WritingPageContent = {
 	seo: SEOInfo;
 	eyebrow: string;
 	headline: string;
 	description: string;
-	emptyStateTitle: string;
-	emptyStateDescription: string;
 };

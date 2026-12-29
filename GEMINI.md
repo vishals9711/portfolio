@@ -32,5 +32,5 @@ pnpm format
 
 ## Working Rules
 - Follow `AGENTS.md` for repo structure, execution policy, validation policy, and repo-to-Superpaper contract.
-- Keep edits aligned with the current stack: Astro 6, Tailwind, React 19 islands where needed, Biome, Remotion-generated assets, and `src/config.ts`-driven content.
+- Keep edits aligned with the current stack: Astro 6 Static (`output: "static"`), Tailwind CSS v4 (`@tailwindcss/vite`), selectively hydrated React 19 islands where needed, Biome, `DESIGN.md` ("Studio & Worlds"), and `src/config.ts`-driven content.
 - Prefer updating Superpaper notes in the same session when repo behavior or maintainer conventions change.

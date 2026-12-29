@@ -1,0 +1,118 @@
+---
+import { identity, navBarLinks } from "../../config";
+
+interface Props {
+	pathname: string;
+}
+
+const { pathname } = Astro.props;
+
+function isActive(url: string, current: string): boolean {
+	if (url === "/") return current === "/";
+	return current === url || current.startsWith(`${url}/`);
+}
+---
+
+<header class="relative z-20 mx-auto w-full max-w-[1360px] px-5 pt-6 pb-4 sm:px-8 lg:px-10">
+	<div class="grid grid-cols-1 items-center gap-4 md:grid-cols-12">
+		<div class="flex items-center justify-between md:col-span-4">
+			<a
+				href="/"
+				class="font-headline text-[17px] font-medium tracking-[-0.015em] text-on-surface transition-colors duration-150 hover:text-primary"
+			>
+				{identity.name}
+			</a>
+			<div class="flex items-center gap-2 md:hidden">
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+					<circle cx="12" cy="12" r="9" stroke="#292F3D" stroke-width="1"></circle>
+					<ellipse
+						cx="12"
+						cy="12"
+						rx="9"
+						ry="3.5"
+						transform="rotate(-24 12 12)"
+						stroke="#E2A45E"
+						stroke-width="0.9"></ellipse>
+					<circle cx="17.8" cy="9.4" r="1.5" fill="#E2A45E"></circle>
+					<circle cx="12" cy="12" r="1.2" fill="#EFECE6"></circle>
+				</svg>
+				<span class="font-label text-[11px] font-medium tracking-[0.08em] text-on-surface-variant tabular-nums" data-ny-clock>
+					NEW YORK
+				</span>
+			</div>
+		</div>
+
+		<div class="flex justify-start md:col-span-4 md:justify-center">
+			<nav
+				aria-label="Primary"
+				class="inline-flex items-center gap-5 rounded-full border border-outline bg-surface-card/90 px-5 py-2 backdrop-blur-md sm:gap-6 sm:px-6"
+			>
+				{navBarLinks.map((link) => {
+					const active = isActive(link.url, pathname);
+					return (
+						<a
+							href={link.url}
+							aria-current={active ? "page" : undefined}
+							class:list={[
+								"font-label text-[13px] font-medium tracking-[0.02em] transition-colors duration-150",
+								active
+									? "text-on-surface"
+									: "text-on-surface-variant hover:text-on-surface",
+							]}
+						>
+							{link.title}
+						</a>
+					);
+				})}
+			</nav>
+		</div>
+
+		<div class="hidden items-center justify-end gap-2.5 md:col-span-4 md:flex">
+			<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+				<circle cx="12" cy="12" r="9" stroke="#292F3D" stroke-width="1"></circle>
+				<ellipse
+					cx="12"
+					cy="12"
+					rx="9"
+					ry="3.5"
+					transform="rotate(-24 12 12)"
+					stroke="#E2A45E"
+					stroke-width="0.9"></ellipse>
+				<circle cx="17.8" cy="9.4" r="1.5" fill="#E2A45E"></circle>
+				<circle cx="12" cy="12" r="1.2" fill="#EFECE6"></circle>
+			</svg>
+			<span
+				class="font-label text-[12px] font-medium tracking-[0.08em] text-on-surface-variant tabular-nums"
+				data-ny-clock
+			>
+				NEW YORK · EST
+			</span>
+		</div>
+	</div>
+</header>
+
+<script is:inline>
+	(() => {
+		const nodes = document.querySelectorAll("[data-ny-clock]");
+		if (!nodes.length) return;
+		const formatter = new Intl.DateTimeFormat("en-US", {
+			timeZone: "America/New_York",
+			hour: "2-digit",
+			minute: "2-digit",
+			hour12: false,
+			timeZoneName: "short",
+		});
+		const update = () => {
+			const parts = formatter.formatToParts(new Date());
+			const hour = parts.find((p) => p.type === "hour")?.value ?? "00";
+			const minute = parts.find((p) => p.type === "minute")?.value ?? "00";
+			const tz = parts.find((p) => p.type === "timeZoneName")?.value ?? "EST";
+			const label = `NEW YORK · ${hour}:${minute} ${tz}`;
+			for (const node of nodes) {
+				node.textContent = label;
+			}
+		};
+		update();
+		setInterval(update, 30000);
+	})();
+</script>

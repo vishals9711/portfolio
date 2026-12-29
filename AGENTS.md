@@ -24,13 +24,14 @@ When a new agent session starts in this repo, read these notes first:
 5. `/Users/vishal/Projects/systems/superpaper/superpaper/projects/portfolio_maintainer/chat/2026-04-14_chat_log_portfolio_agent_reinit.md`
 
 ## Repo Structure
-- `src/pages/`: Astro routes for home, about, projects, blog, and dynamic project/blog detail pages.
-- `src/components/`: site sections and shared UI pieces; interactive UI is split into React/TSX components and `components/ui/`.
-- `src/layouts/`: page chrome and shared shell, currently centered on `Layout.astro`.
-- `src/config.ts`: portfolio identity, nav, social links, page copy, and project entries.
-- `src/content/posts/` + `src/content.config.ts`: blog content collection and schema.
-- `src/styles/`: global styling and theme-level CSS.
-- `public/`: static images, icons, and font assets.
+- `src/pages/`: Astro 6 static routes for Home (`/`), Work (`/work`, `/work/[slug]`), Writing (`/writing`, `/writing/[id]`), and About (`/about`), plus static redirects from legacy `/blog/*` URLs.
+- `src/components/`: Astro-first layout (`SiteHeader.astro`, `SiteFooter.astro`) and specimen UI pieces (`work/WorkSpecimenVisual.astro`); React 19 islands are reserved strictly for genuine interactive needs.
+- `src/layouts/`: shared page shell (`Layout.astro`) with native browser scrolling (no global Lenis loop).
+- `src/config.ts`: grounded portfolio identity, nav, social links, featured Work (`Caliber`, `Operator`, `Brain`, `Garden OS`), Beyond the Terminal Worlds, About bio, and Things I Return To shelf.
+- `src/content/posts/` + `src/content.config.ts`: static essay collection and schema.
+- `src/styles/globals.css`: Tailwind CSS v4 (`@tailwindcss/vite`) `@theme` tokens synced from `DESIGN.md` ("Studio & Worlds").
+- `DESIGN.md`: canonical design system synced from Stitch.
+- `public/`: static images, icons, and offline-rendered Remotion assets.
 
 ## Repo <-> Superpaper Contract
 - Implementation truth lives in this repo.
@@ -52,10 +53,10 @@ When a new agent session starts in this repo, read these notes first:
 - If validation is skipped, record that explicitly in the handoff.
 
 ## Frontend Direction
-- Preserve the current Astro + Tailwind + React hybrid structure.
-- Keep motion intentional and lightweight; the repo already uses `framer-motion` and transition helpers, so prefer extending that system rather than mixing in unrelated animation stacks.
-- Maintain the repo's current visual language: modern typography, gradient accents, glass surfaces, and polished interactions.
-- Avoid generic template content. Content and examples should reflect Vishal's real projects, writing, and public persona.
+- Preserve the **Astro 6 Static + Tailwind CSS v4** architecture (`output: "static"` via `@tailwindcss/vite`).
+- Follow `DESIGN.md` ("Studio & Worlds"): dual-temperature obsidian hero (`#0A0A0C`) with fine film grain, dark slate (`#0F1219` / `#151923`) Work & Worlds showcases, warm daylight paper (`#F5F3EE`) Writing monograph surface, and matte obsidian footer.
+- Keep motion restrained and native-scroll-first; honor `prefers-reduced-motion` and keep essay pages readable with zero client JavaScript.
+- Keep positioning grounded in real engineering work (`Caliber`, `Operator`, `Brain`, `Garden OS`) and authentic everyday interests — no spirituality, mysticism, or generic template fluff.
 - Prefer static-first Astro patterns; only hydrate React islands when interaction actually requires it.
 
 ## Content Rules
