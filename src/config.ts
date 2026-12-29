@@ -194,7 +194,7 @@ export const worldSpecimens: WorldSpecimen[] = [
 		eyebrow: "Tactile Precision",
 		title: "Tactile Precision",
 		description:
-			"Precision in small tactile systems — Nikon Z5 photography (street, events, stacked Milky Way exposures), 18.5g Hario V60 pour-overs, and classic mechanical watches (Timex Marlin, HMT Kohinoor).",
+			"Precision in small tactile systems — street, event, and night-sky photography, slow pour-over coffee, and classic mechanical watches.",
 		plateClass: "analog-plate",
 	},
 	{
@@ -221,7 +221,7 @@ export const aboutPageContent: AboutPageContent = {
 		"I'm a Senior Software Engineer and Technical Lead based in New York, currently building media platforms and production AI workflows at Caliber (formerly The News Movement). I hold an MS in Computer Science from San Francisco State University.",
 	story: [
 		"I gravitate toward the unglamorous middle ground between model capabilities and reliable software: deterministic pipelines, clean data boundaries, and human-in-the-loop tooling. Most of my engineering work starts from a simple bias — autonomous systems should do the heavy lifting, but humans should keep the merge button.",
-		"Beyond the terminal, I care about precision in analog tools and visual craft: breaking down film scenes without dialogue, shooting street and stacked night-sky frames on a Nikon Z5, dialing in 18.5g V60 pour-overs, propagating indoor plants on Brooklyn windowsills, cooking Indian, Thai, and Mexican food from scratch, and playing tennis at Prospect Park.",
+		"Beyond the terminal, I care about precision in analog tools and visual craft: breaking down film scenes without dialogue, shooting street and night-sky photography, brewing pour-over coffee, propagating indoor plants on Brooklyn windowsills, cooking Indian, Thai, and Mexican food from scratch, and playing tennis at Prospect Park.",
 	],
 	principles: [
 		"Build deterministic data layers before strapping an LLM onto messy streams.",
