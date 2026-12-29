@@ -2,8 +2,9 @@
 	"name": "vishal-sharma-portfolio",
 	"type": "module",
 	"version": "1.0.5",
+	"packageManager": "pnpm@10.28.0",
 	"engines": {
-		"node": ">=22.12.0"
+		"node": "22.x"
 	},
 	"scripts": {
 		"dev": "astro dev",
@@ -21,14 +22,9 @@
 	"dependencies": {
 		"@astrojs/check": "^0.9.8",
 		"@astrojs/react": "^5.0.1",
-		"@fontsource/geist-mono": "^5.2.7",
-		"@fontsource/geist-sans": "^5.2.5",
 		"@tailwindcss/vite": "^4.3.5",
 		"astro": "^6.0.6",
-		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
-		"framer-motion": "^12.4.10",
-		"lucide-react": "^0.577.0",
 		"mdast-util-to-string": "^4.0.0",
 		"react": "^19.0.0",
 		"react-dom": "^19.0.0",
