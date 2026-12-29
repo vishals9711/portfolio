@@ -1,34 +1,22 @@
-### Portfolio Repo Cursor Rules
+# Portfolio Repo Cursor Rules
 
-### Read First
-
+## Read First
 - Read `/Users/vishal/Projects/products/portfolio/AGENTS.md` before making changes.
 - Treat `AGENTS.md` as the canonical repo contract.
 - Use `/Users/vishal/Projects/systems/superpaper/superpaper/projects/portfolio_maintainer` as the canonical planning and project-memory surface.
 
-### Project Reality
+## Project Reality
+- Pure static **Astro 6** (`output: "static"`) + **Tailwind CSS v4** (`@tailwindcss/vite`) + TypeScript + Biome on Node `22.x` and `pnpm@10.28.0`.
+- Design tokens live in `DESIGN.md` ("Studio & Worlds") and `src/styles/globals.css` (`@theme`).
+- Real content lives in `src/config.ts` and `src/content/posts/`.
 
-- This is an Astro 6 portfolio repo using Tailwind, React 19 islands where needed, TypeScript, Biome, Remotion-generated assets, and `pnpm`.
-- Real content currently lives in `src/config.ts` and `src/content/posts/`.
-- Keep instructions aligned with the actual repo state, not with generic template assumptions.
+## Design & Implementation Rules
+- Follow `DESIGN.md`: dual-temperature obsidian hero (`#0A0A0C`), dark slate Work & Worlds showcases (`#0F1219` / `#151923`), warm daylight paper Writing monograph (`#F5F3EE`), and matte obsidian footer.
+- Use native browser scrolling (no Lenis) and restrained CSS/SVG motion honoring `prefers-reduced-motion`.
+- Keep essay pages readable with zero client JavaScript.
+- Do not introduce heavy client frameworks or unused assets; never commit `.vercel/` or `dist/`.
+- Keep copy grounded in real engineering work (`Caliber`, `minion`, `Brain`, `Garden OS`) and everyday interests — no spirituality, mysticism, gear/brand name-dropping, or exact GPS coordinates.
 
-### Design Direction
-
-- Preserve the existing visual language: modern typography, gradient accents, glass surfaces, and polished motion.
-- Keep animations intentional and lightweight; prefer the repo's current Framer Motion and transition helpers over introducing new animation stacks.
-- Avoid bland template-looking copy or visuals. Portfolio content should reflect Vishal's real work and public persona.
-- Favor expressive but controlled UI changes that still ship as a fast static-first site.
-
-### Implementation Rules
-
-- Prefer `.astro` components for static structure and React components only where interactivity is needed.
-- Use Astro `client:*` directives selectively to minimize hydration.
-- Keep `src/config.ts` as the primary content/config surface unless the task explicitly requires a broader content-model refactor.
-- Keep blog changes consistent with the schema in `src/content.config.ts`.
-- Favor composition, small components, and incremental edits over broad rewrites.
-
-### Validation
-
-- For code changes, prefer `pnpm lint` and `pnpm build`.
-- For docs-only changes, verify paths, commands, and cross-file consistency.
-- If repo behavior or maintainer workflow changes materially, update the linked Superpaper notes in the same session.
+## Validation & Sync
+- Run `pnpm lint` and `pnpm build` for code changes.
+- Update `AGENTS.md` and linked Superpaper notes in the same session if repo structure or conventions change.
